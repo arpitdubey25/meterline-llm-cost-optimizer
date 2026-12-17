@@ -151,16 +151,16 @@ export default function Optimizer() {
 
   return (
     <div>
-      <section aria-label="Describe your workload" className="line-card">
+      <section id="audit" aria-label="Describe your workload" className="line-card">
         <h2>Describe it in plain English</h2>
         <p className="note">Example: “We run 200k support chats a month on a flagship model, about 2,000 input and 500 output tokens each. Half the prompt repeats and 40% can wait a day.” AI only fills the form — you review every field, and the math is deterministic.</p>
         <label>
           Your workload
           <textarea value={intakeText} maxLength={2000} rows={4} onChange={(e) => setIntakeText(e.target.value)} placeholder="Describe your LLM workload…" />
         </label>
-        <button type="button" onClick={runIntake} disabled={intakeBusy || !intakeText.trim()}>
+        <p className="card-actions"><button type="button" onClick={runIntake} disabled={intakeBusy || !intakeText.trim()}>
           {intakeBusy ? "Reading…" : "Fill the form for me"}
-        </button>
+        </button></p>
         {intakeMsg && <p role="status">{intakeMsg}</p>}
       </section>
       <section aria-label="Your workload">
@@ -271,13 +271,13 @@ export default function Optimizer() {
               </label>
             </div>
             {lines.length > 1 && (
-              <button type="button" onClick={() => removeLine(line.id)}>
+              <p className="card-actions"><button type="button" className="btn-ghost" onClick={() => removeLine(line.id)}>
                 Remove line
-              </button>
+              </button></p>
             )}
           </fieldset>
         ))}
-        <button type="button" onClick={addLine}>
+        <button type="button" className="btn-secondary" onClick={addLine}>
           + Add workload line
         </button>
       </section>
@@ -296,7 +296,7 @@ export default function Optimizer() {
                 <span>Optimized spend</span>
                 <strong>{money(audit.optimizedMonthly)}/mo</strong>
               </div>
-              <div>
+              <div className="save-card">
                 <span>You save</span>
                 <strong>
                   {money(audit.monthlySavings)}/mo · {money(audit.annualSavings)}/yr

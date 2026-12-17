@@ -44,8 +44,8 @@ backdated or invented.
 
 ## 2026-12-17
 
-- Hours worked: ~2.5 total today (morning build + afternoon completion
-  pass, same calendar day)
+- Hours worked: ~3 total today (morning build + afternoon completion
+  and design-polish passes, same calendar day)
 - Built the deterministic cost engine (`lib/engine.ts`): per-line current
   cost from published per-token rates, then savings levers in fixed order —
   downgrade to the cheapest model meeting the quality tier, routing 70% of
@@ -87,6 +87,15 @@ backdated or invented.
 - Lighthouse mobile on the local production build: Performance
   83/96/99 over three runs (shared-CPU TBT variance), Accessibility 100,
   Best Practices 100. Will re-check on the deployed URL.
+- Design polish pass using the Web Design Studio launch-page-strategy
+  and scroll-audit skills: hero with one offer and one primary action
+  ("Run my free audit"), proof beside the claim (8 providers, pricing
+  verified date, deterministic math, honest under-$50 verdict — all
+  already-true facts, no invented claims), savings headline highlighted,
+  44px touch targets, visible focus rings, skip link, mobile layout
+  checked at 390px, and reduced-motion support (no scroll-jacking, no
+  heavy 3D; First Load JS unchanged at ~108 kB). Tests 16/16, typecheck
+  and production build clean, polished screenshot taken.
 - Still open: GitHub push and Vercel deploy with env vars (needs my
   account approval), deployed-URL Lighthouse re-check, and the three
   real customer conversations (none yet, none invented).
