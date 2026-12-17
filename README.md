@@ -5,9 +5,20 @@ really costs and where the savings are: model downgrades, prompt caching,
 batch processing, and routing — plus a flat 20% Meterline discount applied
 last, with no double-counting between levers.
 
-> Status: in active development (started 16 December 2026). This README will
-> be completed with the live URL, screenshots, and setup instructions before
-> submission.
+> Status: in active development (started 16 December 2026). Working today:
+> multi-line workload form, deterministic cost engine, and results page.
+> Still to come before submission: plain-English intake, email lead capture,
+> shareable result URLs, live deployment. This README will be completed with
+> the live URL and screenshots before submission.
+
+## Run locally
+
+```bash
+npm install
+npm run dev     # http://localhost:3000
+npm test        # pricing + engine unit tests
+npm run build   # production build
+```
 
 ## Stack
 

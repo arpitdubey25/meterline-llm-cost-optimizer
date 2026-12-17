@@ -41,3 +41,35 @@ backdated or invented.
 - Still open: the three real customer conversations (outreach draft ready to
   send), the cost engine itself (17 December), and re-verifying the xAI and
   Cohere rates on their official pages before submission.
+
+## 2026-12-17
+
+- Hours worked: ~1 (so far today; entry will be corrected if more work is
+  done later today)
+- Built the deterministic cost engine (`lib/engine.ts`): per-line current
+  cost from published per-token rates, then savings levers in fixed order —
+  downgrade to the cheapest model meeting the quality tier, routing 70% of
+  requests to the cheapest small model (above small quality only), prompt
+  caching on the repeated-prefix share, batch discount on the batchable
+  share, and the flat 20% Meterline discount last. Each lever applies only
+  to what remains, so savings never double-count; providers with no
+  published cache/batch rate (Cohere) contribute exactly zero there.
+- Added engine tests (`tests/engine.test.ts`): 12 tests total across pricing
+  and engine, all passing, including the no-double-counting invariant and
+  invalid-input rejection. Typecheck and production build are clean.
+- Built the workload form and results page (`app/optimizer.tsx`): multi-line
+  form across all eight providers (provider/model, requests, input/output
+  tokens, task type, quality tier, repeated-prefix and batchable shares),
+  form state persisted across reloads, headline current vs optimized spend,
+  monthly/annual savings, lever chart, per-line recommendation with reason
+  and top-3 options, and honest verdicts (>$1,000/month surfaces the
+  Meterline call; <$50/month says the setup is already efficient).
+- Wrote the remaining required documents as honest interim versions:
+  `MODEL_TIERS.md`, `TESTS.md`, `PROMPTS.md` (intake designed, not yet
+  wired), `GTM.md`, `UNIT_ECONOMICS.md`, `LANDING_COPY.md`, `METRICS.md`,
+  interim `RETRO.md`, and `CUSTOMER_CONVERSATIONS.md` (status: outreach
+  posted 16 December, no conversations yet, none invented).
+- Still open: plain-English intake, email lead capture with abuse/spend
+  limits, shareable result URLs with OG images, GitHub push and Vercel
+  deploy (needs my account approval), Lighthouse pass, xAI/Cohere price
+  re-verification, and the three real customer conversations.
