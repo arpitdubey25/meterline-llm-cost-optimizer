@@ -26,18 +26,31 @@ Draft written 16 December 2026 (day 1 of the build); updated as the app grows.
 - `app/page.tsx` + `app/optimizer.tsx` — multi-line workload form (eight
   providers, state persisted in localStorage) and results: headline spend,
   lever chart, per-line recommendation with reason.
-- `tests/` — 12 unit tests (pricing + engine), including the
+- `tests/` — 16 unit tests (pricing, engine, intake validation, guards), including the
   no-double-counting invariant. See `TESTS.md`.
 - `.github/workflows/ci.yml` — install, typecheck, test, build on every push.
 
-## Still planned
-
-- Plain-English intake: LLM extracts structured lines (schema-validated,
-  user reviews before calculating), manual-form fallback on any failure.
-  Prompt in `PROMPTS.md`. The LLM never does cost math.
-- Email lead capture API with rate limiting, input caps, daily spend cap.
-- Shareable `/r/[id]` result page: public version strips email/company,
-  dynamic OG image with the savings figure.
+- `app/api/intake/route.ts` + `lib/intake.ts` — plain-English intake.
+  LLM extracts structured lines (schema-validated against known models,
+  user reviews/edits in the form), manual-form fallback on no key /
+  timeout / invalid JSON / caps. 2,000-char input cap, 10 req/hour/IP,
+  hard daily spend cap (`INTAKE_DAILY_USD_CAP`, default $5, reserved per
+  call before the request). Prompt in `PROMPTS.md`; LLM never does math.
+- `app/api/lead/route.ts` — email lead capture (email + optional
+  company/role/spend band), 10/hour/IP. Stored via Upstash Redis REST in
+  production (`UPSTASH_REDIS_REST_*`), local `.data/` file in dev, plus
+  optional `LEAD_WEBHOOK_URL`. Report link emailed via Resend when
+  `RESEND_API_KEY` is set; otherwise the API honestly returns
+  `emailSent: false` and the share link is shown on screen.
+- `app/api/report/route.ts` + `app/r/[id]/` — shareable result URL.
+  Server re-runs the engine to validate; public page and dynamic OG
+  image (1200x630, savings figure, Twitter card) never contain
+  email/company. 30 reports/hour/IP.
+- `lib/guard.ts` — in-memory rate limit + daily spend reservation
+  (per-instance on serverless; caps are conservative for that reason).
+- Lighthouse (mobile, local production build, 17 Dec 2026): Performance
+  83/96/99 across three runs (shared-CPU variance; TBT-bound),
+  Accessibility 100, Best Practices 100. Re-check on the deployed URL.
 
 ## Guardrails
 

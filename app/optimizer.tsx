@@ -51,6 +51,15 @@ const LEVER_LABELS: [keyof ReturnType<typeof auditWorkload>["leverTotals"], stri
 export default function Optimizer() {
   const [lines, setLines] = useState<WorkloadLine[]>(defaultLines);
   const [loaded, setLoaded] = useState(false);
+  const [intakeText, setIntakeText] = useState("");
+  const [intakeMsg, setIntakeMsg] = useState<string | null>(null);
+  const [intakeBusy, setIntakeBusy] = useState(false);
+  const [email, setEmail] = useState("");
+  const [company, setCompany] = useState("");
+  const [role, setRole] = useState("");
+  const [spendBand, setSpendBand] = useState("");
+  const [shareUrl, setShareUrl] = useState<string | null>(null);
+  const [leadMsg, setLeadMsg] = useState<string | null>(null);
 
   // Form state persists across reloads.
   useEffect(() => {
@@ -106,8 +115,54 @@ export default function Optimizer() {
     ? Math.max(1, ...LEVER_LABELS.map(([key]) => audit.leverTotals[key]))
     : 1;
 
+  const runIntake = async () => {
+    setIntakeBusy(true); setIntakeMsg(null);
+    try {
+      const res = await fetch("/api/intake", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text: intakeText }) });
+      const data = await res.json();
+      if (data.lines?.length) {
+        setLines(data.lines);
+        setIntakeMsg(data.review ?? "Extracted — review and edit every field below before trusting the audit.");
+      } else {
+        setIntakeMsg(data.error ?? "Intake unavailable — the manual form below works fully.");
+      }
+    } catch {
+      setIntakeMsg("Intake unavailable — the manual form below works fully.");
+    } finally { setIntakeBusy(false); }
+  };
+
+  const saveReport = async () => {
+    setLeadMsg(null);
+    try {
+      const r = await fetch("/api/report", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ lines }) });
+      const rd = await r.json();
+      if (!rd.url) throw new Error(rd.error ?? "Could not create share link");
+      const full = `${window.location.origin}${rd.url}`;
+      setShareUrl(full);
+      if (email.trim()) {
+        const l = await fetch("/api/lead", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email, company, role, spendBand, reportId: rd.id, reportUrl: full }) });
+        const ld = await l.json();
+        setLeadMsg(l.ok ? (ld.emailSent ? "Saved — report link emailed to you." : "Saved. Email sending is not configured yet, so copy your share link below.") : (ld.error ?? "Could not save email."));
+      } else {
+        setLeadMsg("Share link created. Add your email to save it to your inbox.");
+      }
+    } catch (e) { setLeadMsg(e instanceof Error ? e.message : "Could not save report."); }
+  };
+
   return (
     <div>
+      <section aria-label="Describe your workload" className="line-card">
+        <h2>Describe it in plain English</h2>
+        <p className="note">Example: “We run 200k support chats a month on a flagship model, about 2,000 input and 500 output tokens each. Half the prompt repeats and 40% can wait a day.” AI only fills the form — you review every field, and the math is deterministic.</p>
+        <label>
+          Your workload
+          <textarea value={intakeText} maxLength={2000} rows={4} onChange={(e) => setIntakeText(e.target.value)} placeholder="Describe your LLM workload…" />
+        </label>
+        <button type="button" onClick={runIntake} disabled={intakeBusy || !intakeText.trim()}>
+          {intakeBusy ? "Reading…" : "Fill the form for me"}
+        </button>
+        {intakeMsg && <p role="status">{intakeMsg}</p>}
+      </section>
       <section aria-label="Your workload">
         {lines.map((line, i) => (
           <fieldset key={line.id} className="line-card">
@@ -283,6 +338,23 @@ export default function Optimizer() {
                 </div>
               ))}
             </div>
+
+            <h3>Save or share this audit</h3>
+            <div className="grid">
+              <label>Email<input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@company.com" /></label>
+              <label>Company (optional)<input value={company} onChange={(e) => setCompany(e.target.value)} /></label>
+              <label>Role (optional)<input value={role} onChange={(e) => setRole(e.target.value)} /></label>
+              <label>Monthly LLM spend (optional)
+                <select value={spendBand} onChange={(e) => setSpendBand(e.target.value)}>
+                  <option value="">Prefer not to say</option>
+                  <option>Under $500</option><option>$500–$2,000</option>
+                  <option>$2,000–$10,000</option><option>Over $10,000</option>
+                </select>
+              </label>
+            </div>
+            <p><button type="button" onClick={saveReport}>Save report &amp; get share link</button></p>
+            {leadMsg && <p role="status">{leadMsg}</p>}
+            {shareUrl && <p>Shareable link (no personal details shown): <a href={shareUrl}>{shareUrl}</a></p>}
 
             <h3>Line by line</h3>
             {audit.lines.map((r) => (

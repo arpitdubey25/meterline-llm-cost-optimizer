@@ -5,7 +5,7 @@ dependency). Typecheck with `npm run typecheck`, production build with
 `npm run build`. CI runs all three on every push
 (`.github/workflows/ci.yml`).
 
-Status at 17 December 2026: **12 tests, all passing**; typecheck and
+Status at 17 December 2026: **16 tests, all passing**; typecheck and
 `next build` clean.
 
 ## tests/pricing.test.ts (3 tests)
@@ -34,12 +34,20 @@ Status at 17 December 2026: **12 tests, all passing**; typecheck and
 - Top-3 options are the three cheapest models at the quality tier, in
   order.
 
-## Not yet covered (planned before submission)
+## tests/intake-guard.test.ts (4 tests)
 
-- Plain-English intake: schema validation, malformed LLM output, and the
-  manual-form fallback path.
-- Lead-capture API: rate limiting, input length caps, spend-cap behavior.
-- Shareable result URL: public version strips email/company; OG image
-  shows the same numbers as the results page.
-- A rendered-page smoke test once deployed (Lighthouse targets:
-  Performance ≥85, Accessibility ≥90, Best Practices ≥90 on mobile).
+- Intake JSON schema-validates into workload lines; unknown models,
+  empty extraction, and non-JSON throw (the API turns that into the
+  manual-form fallback).
+- Rate limiter blocks after the max hits in its window.
+- Daily spend cap refuses reservations beyond the cap.
+
+## Smoke-tested against the production build (17 Dec 2026)
+
+- `/api/intake` without a key returns `fallback: true` with a clear
+  message; `/api/report` creates a shareable `/r/[id]` page; the OG
+  image renders as a 1200x630 PNG; `/api/lead` saves a valid lead
+  (`emailSent: false` without a mail key) and rejects a bad email.
+- Lighthouse mobile (local): Performance 83/96/99 over three runs
+  (shared-CPU variance), Accessibility 100, Best Practices 100.
+  Re-check on the deployed URL before submission.

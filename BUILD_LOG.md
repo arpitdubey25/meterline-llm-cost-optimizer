@@ -44,8 +44,8 @@ backdated or invented.
 
 ## 2026-12-17
 
-- Hours worked: ~1 (so far today; entry will be corrected if more work is
-  done later today)
+- Hours worked: ~2.5 total today (morning build + afternoon completion
+  pass, same calendar day)
 - Built the deterministic cost engine (`lib/engine.ts`): per-line current
   cost from published per-token rates, then savings levers in fixed order —
   downgrade to the cheapest model meeting the quality tier, routing 70% of
@@ -69,7 +69,24 @@ backdated or invented.
   wired), `GTM.md`, `UNIT_ECONOMICS.md`, `LANDING_COPY.md`, `METRICS.md`,
   interim `RETRO.md`, and `CUSTOMER_CONVERSATIONS.md` (status: outreach
   posted 16 December, no conversations yet, none invented).
-- Still open: plain-English intake, email lead capture with abuse/spend
-  limits, shareable result URLs with OG images, GitHub push and Vercel
-  deploy (needs my account approval), Lighthouse pass, xAI/Cohere price
-  re-verification, and the three real customer conversations.
+- Completion pass later today: wired the plain-English intake
+  (`/api/intake`, schema-validated, review-in-form, manual fallback on
+  no key/timeout/invalid JSON, 2,000-char cap, 10/hour/IP, $5/day hard
+  spend cap), email lead capture (`/api/lead`, Upstash-in-prod/local
+  file storage, Resend email when configured, honest `emailSent:false`
+  otherwise), and shareable `/r/[id]` reports with dynamic OG image and
+  Twitter card (public version has no personal data). Smoke-tested all
+  three APIs plus the OG PNG (1200x630) against the production build;
+  fixed an OG text-node bug found by that test. Tests now 16/16.
+- Re-verified xAI and Cohere rates (17 Dec): unchanged — grok-4.7
+  $2.00/$0.50/$6.00, grok-4.3 $1.25/$0.20/$2.50, Batch -20%; Command R
+  $0.15/$0.60, Command R7B $0.0375/$0.15, no cache/batch rate. Cohere's
+  tabbed table still does not render as text, so this rests on the
+  official page plus dated cross-checks, recorded in
+  `PRICING_SOURCES.md`.
+- Lighthouse mobile on the local production build: Performance
+  83/96/99 over three runs (shared-CPU TBT variance), Accessibility 100,
+  Best Practices 100. Will re-check on the deployed URL.
+- Still open: GitHub push and Vercel deploy with env vars (needs my
+  account approval), deployed-URL Lighthouse re-check, and the three
+  real customer conversations (none yet, none invented).

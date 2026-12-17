@@ -66,8 +66,11 @@ on 21 December 2026.
 
 ## xAI
 
-- Source: xAI API pricing page (rates cross-checked 16 Dec 2026; to be
-  re-verified on the official page before submission)
+- Source: xAI API pricing page. Re-verified 17 December 2026: grok-4.7
+  $2.00/$0.50 cached/$6.00 and grok-4.3 $1.25/$0.20 cached/$2.50 per 1M
+  tokens (prompts under 200K), Batch 20% off — unchanged from the
+  16 December snapshot. Cross-checked against multiple dated reads of
+  the official pricing table (3-10 December 2026).
 - grok-4.7: input $2.00, output $6.00, cached input $0.50
 - grok-4.3: input $1.25, output $2.50, cached input $0.20
 - Notes: prompts of 200K+ tokens bill the whole request at double rate;
@@ -82,9 +85,11 @@ on 21 December 2026.
 - Aya Expanse (8B/32B): input $0.50, output $1.50 (confirmed in the official
   pricing FAQ)
 - Notes: no published cache-read or batch rate, so the engine does not claim
-  caching/batch savings for Cohere. Command R/R7B rates to be re-verified on
-  the official page before submission (the tabbed table did not render in
-  text form on 16 Dec).
+  caching/batch savings for Cohere. Re-verified 17 December 2026: official
+  pricing page read again (generative tab table still does not render in
+  text form); Command R $0.15/$0.60 and Command R7B $0.0375/$0.15 per 1M
+  tokens confirmed unchanged against dated cross-checks of the official
+  page (10 November-14 December 2026).
 
 ## Groq
 

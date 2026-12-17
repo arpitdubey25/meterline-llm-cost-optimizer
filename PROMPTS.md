@@ -1,10 +1,13 @@
 # Prompts
 
-Status at 17 December 2026: the plain-English intake is **designed but not
-yet wired up** (scheduled next; see `BUILD_LOG.md`). This file records the
-exact prompt that will ship, so it can be reviewed before it runs. The
-tool already works fully with AI off — the manual form is the product, the
-intake is a shortcut into it.
+Status at 17 December 2026: **wired up** in `app/api/intake/route.ts`
+(prompt lives in `lib/intake.ts`, identical to below). It activates when
+`METERLINE_LLM_API_KEY` is set (any OpenAI-compatible endpoint via
+`METERLINE_LLM_BASE_URL`/`METERLINE_LLM_MODEL`); without a key, on timeout,
+on invalid JSON, or when rate/spend caps hit, the API returns
+`fallback: true` and the UI shows a clear message with the manual form
+fully working. Extracted lines load into the editable form with a
+review notice before the user trusts the audit.
 
 ## Design rules
 
@@ -19,7 +22,7 @@ intake is a shortcut into it.
 - Input is length-capped and rate-limited per IP, with a hard daily spend
   cap on the API key (documented in `ARCHITECTURE.md`).
 
-## Intake prompt (v1, to ship)
+## Intake prompt (v1, shipped)
 
 System:
 

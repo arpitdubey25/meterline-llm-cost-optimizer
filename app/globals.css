@@ -27,7 +27,7 @@ h1 { font-size: 2rem; margin-bottom: 8px; }
   gap: 12px;
 }
 label { display: flex; flex-direction: column; gap: 4px; font-size: 0.85rem; font-weight: 600; }
-input, select {
+input, select, textarea {
   padding: 8px 10px;
   border: 1px solid var(--border);
   border-radius: 8px;
