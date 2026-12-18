@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { auditWorkload, type WorkloadLine } from "../../../lib/engine";
+import { auditWorkload, sanitizeWorkloadLine } from "../../../lib/engine";
 import { newReportId, storeSet, type PublicReport } from "../../../lib/store";
 import { clientIp, rateLimit } from "../../../lib/guard";
 export const runtime = "nodejs";
@@ -9,8 +9,11 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Too many reports this hour." }, { status: 429 });
   }
   try {
-    const lines = (await req.json())?.lines as WorkloadLine[];
-    if (!Array.isArray(lines) || lines.length === 0 || lines.length > 10) throw new Error("Invalid lines");
+    const rawLines = (await req.json())?.lines;
+    if (!Array.isArray(rawLines) || rawLines.length === 0 || rawLines.length > 10) throw new Error("Invalid lines");
+    // Keep only known workload fields: the stored report is public, so
+    // nothing else from the request body may end up in it.
+    const lines = rawLines.map((raw, i) => sanitizeWorkloadLine(raw, i));
     const audit = auditWorkload(lines); // validates models/numbers server-side
     const report: PublicReport = {
       id: newReportId(), createdAt: new Date().toISOString(), lines,

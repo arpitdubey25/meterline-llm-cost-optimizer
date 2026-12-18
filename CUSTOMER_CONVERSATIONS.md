@@ -1,6 +1,6 @@
 # Customer Conversations
 
-Status at 17 December 2026: **no conversations have happened yet.** This
+Status at 18 December 2026: **no conversations have happened yet.** This
 file will hold three real 10–15 minute conversations with people who pay
 for an LLM API or AI tool, each 150–300 words with at least three direct
 quotes, before submission. Nothing here is invented; an empty file with an
@@ -16,6 +16,10 @@ honest status is better than a fabricated interview.
   tried cheaper models, caching, or batch.
 - The same questions are prepared to send to college seniors, freelancers,
   and LinkedIn contacts who pay for AI tools.
+- 18 December 2026: attempted to check the Discord outreach for replies,
+  but the browser had no signed-in Discord session, so replies could not
+  be verified either way. No new message was sent. This check still needs
+  doing after signing in.
 
 ## Questions prepared
 

@@ -5,6 +5,8 @@ import {
   auditWorkload,
   baseCost,
   rankedOptions,
+  sanitizeWorkloadLine,
+  MAX_REQUESTS_PER_MONTH,
   METERLINE_DISCOUNT,
   type WorkloadLine,
 } from "../lib/engine.ts";
@@ -124,4 +126,49 @@ test("top options are the three cheapest at the quality tier", () => {
   assert.equal(r.topOptions.length, 3);
   assert.ok(r.topOptions[0].monthlyCost <= r.topOptions[1].monthlyCost);
   assert.ok(r.topOptions[1].monthlyCost <= r.topOptions[2].monthlyCost);
+});
+
+test("unknown quality/task values fail clearly instead of crashing", () => {
+  assert.throws(
+    () => auditLine({ ...flagshipLine, quality: "ultra" as never }),
+    /quality must be flagship, mid or small/,
+  );
+  assert.throws(
+    () => auditLine({ ...flagshipLine, taskType: "poetry" as never }),
+    /taskType is not a known task type/,
+  );
+});
+
+test("absurd volumes above the public-tool caps are rejected", () => {
+  assert.throws(() =>
+    auditLine({ ...flagshipLine, requestsPerMonth: MAX_REQUESTS_PER_MONTH + 1 }),
+  );
+  assert.throws(() => auditLine({ ...flagshipLine, avgInputTokens: 3_000_000 }));
+  assert.throws(() =>
+    auditLine({ ...flagshipLine, requestsPerMonth: "100000" as never }),
+  );
+});
+
+test("sanitize keeps only known fields, so public reports carry no extras", () => {
+  const line = sanitizeWorkloadLine(
+    { ...flagshipLine, email: "someone@example.com", company: "Acme", junk: [1, 2] },
+    0,
+  );
+  assert.deepEqual(Object.keys(line).sort(), [
+    "avgInputTokens", "avgOutputTokens", "batchableShare", "id", "model",
+    "provider", "quality", "repeatedPrefixShare", "requestsPerMonth", "taskType",
+  ]);
+  assert.equal(line.provider, flagshipLine.provider);
+  // The sanitized line prices identically to the original.
+  close(auditLine(line).currentCost, auditLine(flagshipLine).currentCost);
+});
+
+test("sanitize rejects non-objects, string numbers and unknown models", () => {
+  assert.throws(() => sanitizeWorkloadLine("nope", 0));
+  assert.throws(() =>
+    sanitizeWorkloadLine({ ...flagshipLine, requestsPerMonth: "100000" }, 0),
+  );
+  assert.throws(() =>
+    sanitizeWorkloadLine({ ...flagshipLine, model: "no-such-model" }, 0),
+  );
 });

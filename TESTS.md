@@ -5,7 +5,7 @@ dependency). Typecheck with `npm run typecheck`, production build with
 `npm run build`. CI runs all three on every push
 (`.github/workflows/ci.yml`).
 
-Status at 17 December 2026: **16 tests, all passing**; typecheck and
+Status at 18 December 2026: **20 tests, all passing**; typecheck and
 `next build` clean.
 
 ## tests/pricing.test.ts (3 tests)
@@ -16,7 +16,7 @@ Status at 17 December 2026: **16 tests, all passing**; typecheck and
 - Spot-checks of encoded rates against `PRICING_SOURCES.md` so the data
   file and the source document cannot silently drift apart.
 
-## tests/engine.test.ts (9 tests)
+## tests/engine.test.ts (13 tests)
 
 - Base cost math: per-million-token rates applied to monthly volume.
 - **No double-counting invariant:** downgrade + routing + caching + batch
@@ -33,6 +33,14 @@ Status at 17 December 2026: **16 tests, all passing**; typecheck and
   instead of silently pricing nonsense.
 - Top-3 options are the three cheapest models at the quality tier, in
   order.
+- Unknown quality/task values fail with a clear error instead of
+  crashing the ranking; volumes above the public-tool caps
+  (1B requests/month, 2M average tokens) and string-typed numbers are
+  rejected (added 18 December).
+- `sanitizeWorkloadLine` keeps only the ten known workload fields —
+  extra fields such as an email or company name never reach a stored
+  public report — while pricing identically to the original line;
+  non-objects and unknown models are refused (added 18 December).
 
 ## tests/intake-guard.test.ts (4 tests)
 
@@ -51,3 +59,10 @@ Status at 17 December 2026: **16 tests, all passing**; typecheck and
 - Lighthouse mobile (local): Performance 83/96/99 over three runs
   (shared-CPU variance), Accessibility 100, Best Practices 100.
   Re-check on the deployed URL before submission.
+
+## Smoke-tested against the production build (18 Dec 2026)
+
+- `/api/report` with extra `email`/`company` fields inside a line:
+  share link created, neither field present in the stored report.
+- `/api/report` with `quality: "ultra"`: HTTP 400 with a readable
+  error, no crash.

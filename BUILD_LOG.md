@@ -99,3 +99,35 @@ backdated or invented.
 - Still open: GitHub push and Vercel deploy with env vars (needs my
   account approval), deployed-URL Lighthouse re-check, and the three
   real customer conversations (none yet, none invented).
+
+## 2026-12-18
+
+- Hours worked: ~0.75
+- Hardened the public report endpoint. Reviewing `/api/report` I found it
+  stored the request's workload lines exactly as sent: any extra fields a
+  caller put inside a line object (an email, a company name) would have
+  ended up in the stored public report, and an unknown `quality` value
+  would have crashed the engine instead of failing cleanly. Added
+  `sanitizeWorkloadLine` in `lib/engine.ts` — only the ten known workload
+  fields survive, numbers must be real numbers (not strings), quality and
+  task type must be known values, and volumes are capped at the same sane
+  bounds the plain-English intake already used (1B requests/month, 2M
+  average tokens). The engine's own validation enforces the same rules for
+  every caller, not just the API.
+- Tests 16 -> 20, all passing: unknown quality/task fail with a clear
+  message, over-cap and string-number volumes are rejected, sanitizing
+  strips extra fields while pricing identically, and non-object/unknown-
+  model lines are refused. Typecheck and production build clean.
+- Smoke-tested against the production build: a report POST carrying extra
+  `email`/`company` fields created a share link and the stored report
+  contains neither field; an invalid `quality: "ultra"` now returns
+  HTTP 400 with a readable error instead of a crash.
+- Customer conversations: tried to check the Sarvam AI Discord outreach
+  for replies today, but this browser has no signed-in Discord session,
+  so replies could not be verified either way. No message was sent.
+  Still zero conversations, none invented.
+- Still open: GitHub push (needs my real GitHub email set so commits
+  attribute to me), Vercel deploy with env vars, deployed-URL Lighthouse
+  re-check, the three real customer conversations, and real commits on
+  19/20 and 21 December for the five-distinct-days rule (commits so far:
+  16, 17 and 18 December).

@@ -91,25 +91,73 @@ export const METERLINE_DISCOUNT = 0.2;
 
 const TIER_RANK: Record<QualityTier, number> = { small: 0, mid: 1, flagship: 2 };
 
+/** Sane upper bounds for a public no-login tool (same caps as intake). */
+export const MAX_REQUESTS_PER_MONTH = 1_000_000_000;
+export const MAX_AVG_TOKENS = 2_000_000;
+
+const QUALITY_TIERS: QualityTier[] = ["flagship", "mid", "small"];
+const TASK_TYPES: TaskType[] = [
+  "chat", "coding", "summarization", "classification",
+  "extraction", "reasoning", "other",
+];
+
 function clampShare(value: number, field: string): number {
-  if (!Number.isFinite(value) || value < 0 || value > 1) {
+  if (typeof value !== "number" || !Number.isFinite(value) || value < 0 || value > 1) {
     throw new Error(`${field} must be between 0 and 1, got ${value}`);
   }
   return value;
 }
 
 function validateLine(line: WorkloadLine): void {
-  for (const [field, value] of [
-    ["requestsPerMonth", line.requestsPerMonth],
-    ["avgInputTokens", line.avgInputTokens],
-    ["avgOutputTokens", line.avgOutputTokens],
+  // Enum checks matter server-side: an unknown quality tier would rank
+  // against undefined and crash instead of failing with a clear error.
+  if (!QUALITY_TIERS.includes(line.quality)) {
+    throw new Error(`quality must be flagship, mid or small, got ${line.quality}`);
+  }
+  if (!TASK_TYPES.includes(line.taskType)) {
+    throw new Error(`taskType is not a known task type, got ${line.taskType}`);
+  }
+  for (const [field, value, max] of [
+    ["requestsPerMonth", line.requestsPerMonth, MAX_REQUESTS_PER_MONTH],
+    ["avgInputTokens", line.avgInputTokens, MAX_AVG_TOKENS],
+    ["avgOutputTokens", line.avgOutputTokens, MAX_AVG_TOKENS],
   ] as const) {
-    if (!Number.isFinite(value) || value < 0) {
-      throw new Error(`${field} must be a non-negative number, got ${value}`);
+    if (typeof value !== "number" || !Number.isFinite(value) || value < 0 || value > max) {
+      throw new Error(`${field} must be a number between 0 and ${max}, got ${value}`);
     }
   }
   clampShare(line.repeatedPrefixShare, "repeatedPrefixShare");
   clampShare(line.batchableShare, "batchableShare");
+}
+
+/**
+ * Turn untrusted JSON (e.g. a POST body) into a WorkloadLine, keeping only
+ * the known fields. Anything else the caller sent — an email, a company
+ * name, arbitrary junk — is dropped, so a stored public report can never
+ * carry personal data smuggled inside a line object.
+ */
+export function sanitizeWorkloadLine(raw: unknown, index: number): WorkloadLine {
+  if (typeof raw !== "object" || raw === null) {
+    throw new Error(`lines[${index}] must be an object`);
+  }
+  const l = raw as Record<string, unknown>;
+  const line: WorkloadLine = {
+    id: `line-${index + 1}`,
+    provider: typeof l.provider === "string" ? l.provider.trim().slice(0, 60) : "",
+    model: typeof l.model === "string" ? l.model.trim().slice(0, 80) : "",
+    requestsPerMonth: l.requestsPerMonth as number,
+    avgInputTokens: l.avgInputTokens as number,
+    avgOutputTokens: l.avgOutputTokens as number,
+    taskType: l.taskType as TaskType,
+    quality: l.quality as QualityTier,
+    repeatedPrefixShare: l.repeatedPrefixShare as number,
+    batchableShare: l.batchableShare as number,
+  };
+  validateLine(line);
+  if (!findModel(line.provider, line.model)) {
+    throw new Error(`Unknown model: ${line.provider}/${line.model}`);
+  }
+  return line;
 }
 
 /** Base monthly cost of a line's token volume on one model. */
