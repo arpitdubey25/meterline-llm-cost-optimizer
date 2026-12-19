@@ -1,5 +1,7 @@
 # Meterline — LLM Cost Optimizer
 
+Live: https://meterline-llm-cost-optimizer-five.vercel.app
+
 A free, public, no-login web app that shows teams what their LLM workload
 really costs and where the savings are: model downgrades, prompt caching,
 batch processing, and routing — plus a flat 20% Meterline discount applied
