@@ -138,5 +138,20 @@ backdated or invented.
   OpenAI Developer Community (API category) on 18 December; replies still
   being collected. Indie Hackers new accounts cannot publish yet, so no
   post there. Still zero completed conversations, none invented.
-- Still open: GitHub push, Vercel deploy, three real conversations,
-  final commit on 21 December.
+- Pushed to GitHub (public repo) and deployed live on Vercel:
+  https://meterline-llm-cost-optimizer-five.vercel.app — live site
+  verified loading. No environment variables added yet, so the
+  plain-English intake and email capture run in their honest fallback
+  modes in production.
+- More outreach the same day: the 5-question survey also posted on
+  dev.to and Hashnode, and a comment with the same questions on an
+  Indie Hackers AI-token-calculator post (new accounts cannot publish
+  their own post there).
+- Reply check later on 19 December: OpenAI Developer Community post
+  still has 0 replies (30 views, 1 like). Sarvam AI Discord could not
+  be checked — no signed-in Discord session in this browser, so its
+  replies are unverified either way; no login was attempted and no
+  message was sent anywhere.
+- Still open: three real conversations, environment variables for the
+  deployed intake/email features, final commit on 21 December, and
+  submitting the assignment form before the 21 December deadline.

@@ -1,6 +1,6 @@
 # Customer Conversations
 
-Status at 18 December 2026: **no conversations have happened yet.** This
+Status at 19 December 2026: **no conversations have happened yet.** This
 file will hold three real 10–15 minute conversations with people who pay
 for an LLM API or AI tool, each 150–300 words with at least three direct
 quotes, before submission. Nothing here is invented; an empty file with an
@@ -20,6 +20,16 @@ honest status is better than a fabricated interview.
   but the browser had no signed-in Discord session, so replies could not
   be verified either way. No new message was sent. This check still needs
   doing after signing in.
+- 18 December 2026: the same 5 questions posted on the OpenAI Developer
+  Community. Checked again on 19 December: 0 replies so far
+  (30 views, 1 like).
+- 19 December 2026: the same questions posted on dev.to and Hashnode,
+  and as a comment on an Indie Hackers AI-token-calculator post
+  (new Indie Hackers accounts cannot publish their own post yet).
+  No replies on any of these when last checked on 19 December.
+- 19 December 2026: Discord reply check attempted again; still no
+  signed-in Discord session, so Discord replies remain unverified
+  either way. No login attempted, no message sent.
 
 ## Questions prepared
 
