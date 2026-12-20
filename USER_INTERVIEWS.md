@@ -22,15 +22,15 @@ glance at the provider dashboard once per-request logging is in place.
 What this changed: it supports showing cost per successful task, not only
 per-token price, and warning that context growth is the usual surprise.
 
-## Conversation 2 — Koutzer, OpenAI Discord, 20 December 2026
+## Conversation 2 — Koutzer, OpenAI Discord #ai-discussions, 20 December 2026
 
 He pays about $50/month for a DeepSeek harness, used for coding, maps and 3D models, first for a rough blueprint and then another model takes over. Asked about surprises and cheaper models, he said the bill is fine, it does not use many tokens, and he already uses the cheapest model.
 
-## Conversation 3 — Karellen, OpenAI Discord, 20 December 2026
+## Conversation 3 — Karellen, OpenAI Discord #openai-chatter, 20 December 2026
 
 He pays $20/month for ChatGPT Plus. He used it to create an extension for the Dotabuff website, to hide his username on Reddit, and generally to chat and ask questions. He is considering whether Pro is worth it for a more complex program. A follow-up asked whether the $20 bill is always fixed.
 
-## Extra conversation — diblox, Vyro Discord, 20 December 2026
+## Extra conversation — diblox, Vyro Clipping Discord #vyro-general, 20 December 2026
 
 He pays $24/month for Claude and $22/month for ElevenLabs. A follow-up asked what he uses them for and whether the bill has surprised him.
 
