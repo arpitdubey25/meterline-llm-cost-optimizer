@@ -7,12 +7,12 @@ really costs and where the savings are: model downgrades, prompt caching,
 batch processing, and routing — plus a flat 20% Meterline discount applied
 last, with no double-counting between levers.
 
-> Status: feature-complete locally (17 December 2026): multi-line workload
-> form, deterministic cost engine, results page, plain-English intake with
-> manual fallback, email lead capture, shareable result URLs with dynamic
-> OG images. Still to come before submission: GitHub push, live deployment
-> (env vars in `.env.example`), and the three real customer conversations.
-> This README will be completed with the live URL before submission.
+> Status at 20 December 2026: feature-complete, pushed to GitHub and live
+> at the URL above: multi-line workload form, deterministic cost engine,
+> results page, plain-English intake with manual fallback, email lead
+> capture, shareable result URLs with dynamic OG images. Customer
+> conversations: 1 of 3 completed so far (see CUSTOMER_CONVERSATIONS.md);
+> the remaining two are still being sought and will not be invented.
 
 ## Run locally
 

@@ -1,10 +1,27 @@
 # Customer Conversations
 
-Status at 19 December 2026: **no conversations have happened yet.** This
-file will hold three real 10–15 minute conversations with people who pay
-for an LLM API or AI tool, each 150–300 words with at least three direct
-quotes, before submission. Nothing here is invented; an empty file with an
-honest status is better than a fabricated interview.
+Status at 20 December 2026: **1 of 3 conversations completed.** Nothing
+here is invented; the remaining two are still being sought.
+
+## Conversation 1 — Dario Albers, Hashnode, 19 December 2026
+
+Message-based exchange on my public Hashnode post:
+https://arpitdubey25.hashnode.dev/student-assignment-5-questions-about-llm-api-bills-please-reply
+
+In his reply he explained that input and output tokens are priced
+separately, conversation history is re-sent on every turn so long chats
+get pricier per message, and retries, tool calls and agent loops multiply
+cost. His advice was to estimate cost per request from measured token
+counts with a safety margin, log model, tokens and cost per request from
+day one, cap output tokens, trim or summarize history, route easy
+requests to a smaller model, and keep a hard provider spending limit plus
+an alert. A pricier model is worth it only if it lowers the total cost
+per successful task. Asked how often he checks the bill, he said he
+checks cost per request in his own logs while things run, with a daily
+glance at the provider dashboard once per-request logging is in place.
+
+What this changed: it supports showing cost per successful task, not only
+per-token price, and warning that context growth is the usual surprise.
 
 ## Outreach so far
 
@@ -26,7 +43,10 @@ honest status is better than a fabricated interview.
 - 19 December 2026: the same questions posted on dev.to and Hashnode,
   and as a comment on an Indie Hackers AI-token-calculator post
   (new Indie Hackers accounts cannot publish their own post yet).
-  No replies on any of these when last checked on 19 December.
+  Dario Albers replied on Hashnode on 19 December (conversation 1 above),
+  including a follow-up answer. Checked again on 20 December: no replies
+  from anyone else on OpenAI or DEV; on Indie Hackers the post author
+  wished me luck but gave no numbers, so that is not counted.
 - 19 December 2026: Discord reply check attempted again; still no
   signed-in Discord session, so Discord replies remain unverified
   either way. No login attempted, no message sent.
