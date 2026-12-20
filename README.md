@@ -11,8 +11,8 @@ last, with no double-counting between levers.
 > at the URL above: multi-line workload form, deterministic cost engine,
 > results page, plain-English intake with manual fallback, email lead
 > capture, shareable result URLs with dynamic OG images. Customer
-> conversations: 1 of 3 completed so far (see CUSTOMER_CONVERSATIONS.md);
-> the remaining two are still being sought and will not be invented.
+> conversations: 3 of 3 completed, plus one extra (see
+> CUSTOMER_CONVERSATIONS.md); nothing was invented.
 
 ## Run locally
 

@@ -37,7 +37,7 @@ export default async function ReportPage({ params }: { params: Promise<{ id: str
         <div className="headline">
           <div><span>Current spend</span><strong>{money(audit.currentMonthly)}/mo</strong></div>
           <div><span>Optimized spend</span><strong>{money(audit.optimizedMonthly)}/mo</strong></div>
-          <div><span>You save</span><strong>{money(audit.monthlySavings)}/mo · {money(audit.annualSavings)}/yr</strong></div>
+          <div className="save-card"><span>You save</span><strong>{money(audit.monthlySavings)}/mo · {money(audit.annualSavings)}/yr</strong>{audit.currentMonthly > 0 && <span className="save-pct">{((audit.monthlySavings / audit.currentMonthly) * 100).toFixed(1)}% lower than today</span>}</div>
         </div>
         {audit.lines.map((r) => (
           <article key={r.line.id} className="line-result">

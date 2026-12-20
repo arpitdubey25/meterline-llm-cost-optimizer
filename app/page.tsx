@@ -8,8 +8,18 @@ export default function HomePage() {
         Skip to the free audit
       </a>
       <header className="hero">
-        <p className="eyebrow">Meterline · Free LLM cost audit</p>
-        <h1>See what your LLM workload really costs — and what it could cost.</h1>
+        <p className="eyebrow">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 19a9 9 0 1 1 16 0" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />
+            <path d="M12 15l4.5-6" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />
+            <circle cx="12" cy="15" r="1.8" fill="currentColor" />
+          </svg>
+          Meterline · Free LLM cost audit
+        </p>
+        <h1>
+          See what your LLM workload really costs — and what it{" "}
+          <span className="hl">could</span> cost.
+        </h1>
         <p className="hero-sub">
           Describe your workload in plain English or fill the form. You instantly
           see current vs optimized spend across {PROVIDERS.length} providers, with
@@ -40,6 +50,20 @@ export default function HomePage() {
           </li>
         </ul>
       </header>
+      <ol className="steps" aria-label="How the audit works">
+        <li>
+          <strong>Describe it</strong>
+          <span>Plain English is fine — or tap an example and edit the numbers.</span>
+        </li>
+        <li>
+          <strong>Review every field</strong>
+          <span>AI only fills the form. You check it; deterministic code does the sums.</span>
+        </li>
+        <li>
+          <strong>See the receipt</strong>
+          <span>Current vs optimized, lever by lever, with the catch in every saving.</span>
+        </li>
+      </ol>
       <Optimizer />
       <footer>
         <p>

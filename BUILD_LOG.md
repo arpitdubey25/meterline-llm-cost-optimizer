@@ -155,3 +155,26 @@ backdated or invented.
 - Still open: three real conversations, environment variables for the
   deployed intake/email features, final commit on 21 December, and
   submitting the assignment form before the 21 December deadline.
+
+## 20 December 2026
+- Customer conversations completed: 3 of 3, plus one extra
+  (CUSTOMER_CONVERSATIONS.md). All are real message-based exchanges;
+  nothing was invented.
+- UI polish for clarity: one-click illustrative example presets
+  (support chat, coding assistant, document summaries), savings shown
+  also as a percentage and as cost per 1,000 requests before/after,
+  each savings lever labelled with its share of total savings, a
+  copy-link button for share URLs, a disabled "Saving…" state so the
+  report cannot be double-submitted, percentage inputs clamped to
+  0–100, and mobile layout fixes (single-column form, full-width
+  actions, long numbers/links wrap instead of overflowing). The
+  shared-report page now highlights the savings card the same way.
+- README status corrected to 3 of 3 conversations.
+- Design pass from three GitHub design lists (design-resources-for-
+  developers, awesome-design-systems, Awesome-Design-Tools): one token
+  set with light/dark themes, a "running meter / receipt" identity
+  (dark hero with meter-tick ruler, amber accent, mono tabular numbers,
+  dashed receipt cards), a 3-step how-it-works strip, a current-vs-
+  optimized meter bar, striped animated savings bars with progressbar
+  semantics, and contrast-checked colors. No new dependencies, fonts
+  or images, so nothing extra can break before the deadline.
