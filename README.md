@@ -7,7 +7,7 @@ really costs and where the savings are: model downgrades, prompt caching,
 batch processing, and routing — plus a flat 20% Meterline discount applied
 last, with no double-counting between levers.
 
-> Status at 20 December 2026: feature-complete, pushed to GitHub and live
+> Status at 21 December 2026: feature-complete, pushed to GitHub and live
 > at the URL above: multi-line workload form, deterministic cost engine,
 > results page, plain-English intake with manual fallback, email lead
 > capture, shareable result URLs with dynamic OG images. Customer
